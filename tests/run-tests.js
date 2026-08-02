@@ -269,5 +269,39 @@ section('転職・独立（careerChanges）');
   })());
 }
 
+// ══════════════════════════════════════════
+section('未入力・境界値ガード（2026-08 バグ修正の回帰）');
+{
+  // 1. 本人生年が空 → 計算期間が成立せず rows=[] でも getMetrics が例外を出さない
+  let err = null, em = null;
+  try { em = getMetrics([], baseP()); } catch (e) { err = e.message; }
+  check('空rowsでgetMetricsが例外なし', err === null, err);
+  check('空rowsのメトリクスは安全な既定値', !!em && em.asset65 === null && em.finalAsset === 0 && em.totalBalance === 0);
+  const emptyRows = calculate(baseP({ YEND: 2020 })); // uBY空相当（YEND<Y0）
+  check('計算期間が不成立ならrows=[]（例外なし）', emptyRows.length === 0 && getMetrics(emptyRows, baseP()).peakAsset === 0);
+
+  // 2. 復職予定年（wret）が空/0 → Y0扱い（判定・昇給の指数基点とも）で爆発しない
+  const w0 = calculate(baseP({ wret: 0 }));
+  const wY0 = calculate(baseP({ wret: 2026 }));
+  check('wret=0はwret=Y0と同一結果', w0.every((r, i) => near(r.wInc, wY0[i].wInc)));
+  check('wret=0の初年の配偶者収入 = 月収×12+ボーナス', near(w0[0].wInc, 100000 * 12 + 300000));
+  check('wret=0で配偶者収入が爆発しない（全年1000万円未満）', w0.every(r => r.wInc < 10000000));
+  check('wret=1900は西暦として扱う（境界）', calculate(baseP({ wret: 1900 }))[0].wInc > 0);
+
+  // 3. 住宅購入年（hyr）が空/0 → 賃貸継続（全期間家賃・頭金なし・住居手当は継続）
+  const rentRows = calculate(baseP({ hyr: 0 }));
+  const baseRows = calculate(baseP());
+  const rAt = (rs, yr) => rs.find(r => r.yr === yr);
+  check('hyr=0: 全期間の住居費 = 家賃×12', rentRows.every(r => near(r.housing, 84000 * 12)));
+  check('hyr=0: 購入年の頭金・諸費用が発生しない',
+    rAt(baseRows, 2033).otherExp - rAt(rentRows, 2033).otherExp >= 5000000);
+  check('hyr=0: 住居手当が生涯続く（現役中）',
+    near(rAt(rentRows, 2040).uInc - rAt(baseRows, 2040).uInc, 27000 * 12));
+  // 境界: hyr=Y0（今年購入）は初年からローン+管理費+固定資産税で家賃なし
+  const buyNow = calculate(baseP({ hyr: 2026 }));
+  check('hyr=Y0: 初年から購入後の住居費',
+    near(buyNow[0].housing, annualMortgage(45000000, 0.7, 35) + 20000 * 12 + 120000, 2));
+}
+
 console.log(`\n合計: ✅ ${pass} / ❌ ${fail}`);
 process.exit(fail ? 1 : 0);
