@@ -1388,6 +1388,14 @@ function runAndRefresh(quiet){
   }
   currentP=getP();
   const rows=calculate(currentP);
+  // 生年の入力途中（例:「1」）や不正なインポート値では計算期間が成立せず rows=[] になる。
+  // 壊れた結果を描画・保存せず、必須入力の案内へフォールバック（Dashboard側の再クラッシュも防ぐ）
+  if(!rows.length){
+    state.sim=null;saveInputs();saveState();
+    showNeedInput(['本人 生年（西暦4桁で入力してください）']);
+    refreshDashboard();
+    return;
+  }
   const metrics=getMetrics(rows,currentP);
   state.sim={rows,p:currentP,metrics};
   if(!quiet){grantXP(10);checkBadges(rows,currentP);}
@@ -1754,11 +1762,11 @@ function coachResponse(q){
   const {rows,p}=state.sim;const m=getMetrics(rows,p);
   const props=actionEngine(rows,p,state.goals);
   const qL=q.toLowerCase();
-  const mV=p.food+p.util+p.ent+p.cloth+p.aself+p.awife+p.kids+p.misc;
+  const mV=p.food+p.util+p.ent+p.cloth+p.aself+(p.hasSp?p.awife:0)+p.kids+p.misc;
   const mF=p.ins+p.tel+p.carM+p.sub+p.oth;
 
   if(qL.includes('節約')||qL.includes('削減')||qL.includes('支出')){
-    const big=[['食費・日用品',p.food],['娯楽・外食',p.ent],['小遣い',p.aself+p.awife],['子育て雑費',p.kids]].sort((a,b)=>b[1]-a[1]);
+    const big=[['食費・日用品',p.food],['娯楽・外食',p.ent],['小遣い',p.aself+(p.hasSp?p.awife:0)],['子育て雑費',p.kids]].sort((a,b)=>b[1]-a[1]);
     return `現在の月支出：\n• 変動費合計: 月${mw(mV)}万円\n• 固定費合計: 月${mw(mF)}万円\n• 住居費: 月${mw(p.rent)}万円\n\n削減インパクトが大きい順：\n${big.map((it,i)=>`${i+1}. ${it[0]}: 月${mw(it[1])}万円 → 10〜20%削減で月${mw(it[1]*0.15)}万円の節約`).join('\n')}\n\n月2万円削減できると30年間で約720万円分の差になります（複利効果除く）。`;
   }
   if(qL.includes('投資')||qL.includes('nisa')||qL.includes('ideco')||qL.includes('積立')){
@@ -1771,7 +1779,7 @@ function coachResponse(q){
   if((qL.includes('住宅')||qL.includes('購入')||qL.includes('マンション'))&&(delayM||earlyM)&&p.hyr>0&&p.hprc>0){
     const yrs=parseInt((delayM||earlyM)[1])||3;
     const sign=earlyM?-1:1;
-    const p2={...p,hyr:p.hyr+sign*yrs};
+    const p2={...p,hyr:Math.max(p.Y0,p.hyr+sign*yrs)};  // 前倒しでも初年より過去にはしない（頭金・諸費用が比較から消えるのを防ぐ）
     const rows2=calculate(p2),m2=getMetrics(rows2,p2);
     const g65a=(m.asset65!=null?w(m.asset65):null),g65b=(m2.asset65!=null?w(m2.asset65):null);
     const finA=w(rows[rows.length-1].totalAsset),finB=w(rows2[rows2.length-1].totalAsset);
@@ -1896,7 +1904,7 @@ function exportCSV(){
 // ══ LifeHub連携 ══
 // 現在の入力(p)と計算結果(m)から、LifeHubの将来予測形式のペイロードを作る（純関数）
 function buildLifeHubPayload(p,m,rows,currentYear){
-  const mV=p.food+p.util+p.ent+p.cloth+p.aself+p.awife+p.kids+p.misc;
+  const mV=p.food+p.util+p.ent+p.cloth+p.aself+(p.hasSp?p.awife:0)+p.kids+p.misc;
   const mF=p.ins+p.tel+p.carM+p.sub+p.oth;
   const last=rows[rows.length-1];
   return {
@@ -2007,7 +2015,12 @@ function sanitizeImportedState(){
   state.gamification={xp:num(gm.xp),level:Math.max(1,num(gm.level)||1),
     badges:(Array.isArray(gm.badges)?gm.badges:[]).filter(b=>typeof b==='string'),lastLogin:str(gm.lastLogin)};
   state.name=str(state.name);
-  if(state.inputs&&typeof state.inputs!=='object') state.inputs=null;
+  // inputs は「欄id→値」の辞書。値は文字列/数値のみ許可（オブジェクト等はrestoreInputsで欄を汚染しrows=[]の原因になる）
+  if(state.inputs&&typeof state.inputs==='object'&&!Array.isArray(state.inputs)){
+    const inp={};
+    for(const[k,v]of Object.entries(state.inputs)){if(typeof v==='string'||(typeof v==='number'&&Number.isFinite(v)))inp[k]=v;}
+    state.inputs=inp;
+  }else state.inputs=null;
   state.sim=null;  // 外部ファイル由来の計算結果は信用せず、直後のrunAndRefreshで作り直す
 }
 function importJSON(input){
@@ -2318,7 +2331,7 @@ function live(){
   const depCh=(c1a>=0&&c1a<18?1:0)+(c2a>=0&&c2a<18?1:0);
   const allowM=g('u_house_allow')+g('u_dep_allow')*depCh+g('u_other_allow');
   const mI=(g('u_mon')*12+g('u_bon'))/12+allowM;
-  const mV=g('e_food')+g('e_util')+g('e_ent')+g('e_cloth')+g('e_aself')+g('e_awife')+g('e_kids')+g('e_misc');
+  const mV=g('e_food')+g('e_util')+g('e_ent')+g('e_cloth')+g('e_aself')+(wBY>1900?g('e_awife'):0)+g('e_kids')+g('e_misc');
   const mF=g('f_ins')+g('f_tel')+g('f_car')+g('f_sub')+g('f_oth');
   const mE=mV+mF+g('h_rent');const bal=mI-mE;
   const lbI=document.getElementById('lb-inc');const lbE=document.getElementById('lb-exp');const lbB=document.getElementById('lb-bal');
