@@ -229,7 +229,7 @@ section('LifeHub連携ペイロード');
   const pl=buildLifeHubPayload(p,m,rows,2026);
   check('年齢33', pl.plan.age===33);
   check('年収530万', pl.plan.income===530);
-  check('生活費356万', pl.plan.expense===356);
+  check('生活費332万（配偶者なし=妻小遣いを除外）', pl.plan.expense===332, `実際=${pl.plan.expense}`);
   check('現金200/投資100(万円)', pl.plan.cash===200&&pl.plan.invest===100);
   check('積立36万/利回り3%', pl.plan.annualInvest===36&&pl.plan.investReturn===3);
   check('退職65/年金190万@65', pl.plan.retireAge===65&&pl.plan.pension===190&&pl.plan.pensionAge===65);
@@ -301,6 +301,37 @@ section('未入力・境界値ガード（2026-08 バグ修正の回帰）');
   const buyNow = calculate(baseP({ hyr: 2026 }));
   check('hyr=Y0: 初年から購入後の住居費',
     near(buyNow[0].housing, annualMortgage(45000000, 0.7, 35) + 20000 * 12 + 120000, 2));
+}
+
+// ══════════════════════════════════════════
+section('rows空のUIフォールバック（2026-08 第2次バグ修正の回帰）');
+{
+  // runAndRefresh をDOM無しで実行できるよう、依存をスタブ注入して検証する。
+  // f_ubyの入力途中（"1"等）や不正インポート値で calculate が rows=[] を返しても、
+  // drawSimResults に到達せず state.sim=null で必須入力の案内に戻ることを確認。
+  const calls = [];
+  const stub = n => () => { calls.push(n); };
+  const state = { sim: { rows: ['stale'] } };
+  const run = new Function(
+    'requiredMissing', 'getP', 'calculate', 'getMetrics', 'state',
+    'saveInputs', 'saveState', 'showNeedInput', 'refreshDashboard',
+    'drawSimResults', 'grantXP', 'checkBadges',
+    grab('runAndRefresh') + '\nreturn runAndRefresh;'
+  )(
+    () => [],            // 必須項目は埋まっている（"1"は空文字ではない）
+    () => ({}),          // getP
+    () => [],            // calculate が rows=[] を返すケース
+    () => ({}),          // getMetrics（到達しない想定）
+    state,
+    stub('saveInputs'), stub('saveState'), stub('showNeedInput'), stub('refreshDashboard'),
+    () => { throw new Error('drawSimResults must not run with empty rows'); },
+    stub('grantXP'), stub('checkBadges')
+  );
+  let err = null;
+  try { run(); } catch (e) { err = e.message; }
+  check('rows空でも例外を出さない（drawSimResults未到達）', err === null, err);
+  check('rows空なら state.sim=null（Dashboardの再クラッシュ防止）', state.sim === null);
+  check('rows空なら必須入力の案内へフォールバック', calls.includes('showNeedInput') && calls.includes('refreshDashboard'));
 }
 
 console.log(`\n合計: ✅ ${pass} / ❌ ${fail}`);
