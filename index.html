@@ -26,7 +26,9 @@
   --purple:#8b5cf6;--purple-l:#ede9fe;
   --dark:#0f172a;--dark2:#333a45;--dark3:#4b5563;
   --gray-1:#f5f6f8;--gray-2:#e9ebee;--gray-3:#cbd2da;
-  --gray-5:#878e98;--gray-7:#374151;--text:#1c1e23;
+  /* --gray-5 は本文・ラベル・補足の文字色に使う。#878e98 は白背景で3.31:1しかなく
+     WCAG AA(4.5:1)未達だったため #6b7280（4.83:1）に引き上げた */
+  --gray-5:#6b7280;--gray-7:#374151;--text:#1c1e23;
   --surf:#ffffff;--bg:#f5f6f8;--line:#e9ebee;
   --radius:14px;--radius-sm:10px;
   --shadow:0 1px 2px rgba(18,24,38,.04),0 2px 6px rgba(18,24,38,.04);
@@ -45,7 +47,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 #sidebar{width:var(--sidebar-w);min-height:100vh;background:#fff;border-right:1px solid var(--line);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column}
 .sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--line)}
 .sb-logo h1{color:var(--text);font-size:1.05rem;font-weight:800;letter-spacing:-.3px}
-.sb-logo p{color:var(--gray-5);font-size:.7rem;margin-top:2px}
+.sb-logo p{color:var(--gray-5);font-size:.75rem;margin-top:2px}
 .sb-nav{padding:12px 0;flex:1}
 .sbn{display:flex;align-items:center;gap:10px;padding:10px 18px;color:var(--gray-5);text-decoration:none;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s;border-left:3px solid transparent;user-select:none;width:100%;border-top:none;border-right:none;border-bottom:none;background:none;font-family:inherit;text-align:left}
 .sbn:hover{color:var(--text);background:var(--gray-1)}
@@ -53,7 +55,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 .sbn .ico{width:22px;display:inline-flex;align-items:center;justify-content:center}
 .sbn .ico svg{width:20px;height:20px}
 .sb-xp{padding:14px 16px;border-top:1px solid var(--line)}
-.xp-label{color:var(--gray-5);font-size:.68rem;margin-bottom:5px}
+.xp-label{color:var(--gray-5);font-size:.75rem;margin-bottom:5px}
 .xp-level{color:var(--text);font-size:.82rem;font-weight:700;margin-bottom:6px}
 .xp-bar-bg{background:var(--gray-2);border-radius:10px;height:6px}
 .xp-bar{background:linear-gradient(90deg,#ff7d1e,#ffb25e);height:6px;border-radius:10px;transition:width .5s ease}
@@ -70,7 +72,7 @@ input[type=checkbox]{accent-color:var(--blue)}
   #main{margin-left:0;padding-bottom:var(--nav-h);width:100%;max-width:100%;overflow-x:hidden}
   #app{padding:16px 14px;width:100%;max-width:100%;overflow-x:hidden}
   #bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:calc(54px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;z-index:100;border-top:1px solid var(--line);box-shadow:0 -1px 6px rgba(30,40,60,.05)}
-  .bni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray-5);font-size:.6rem;gap:2px;cursor:pointer;transition:color .15s;padding:4px;border:none;background:none;font-family:inherit}
+  .bni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray-5);font-size:.75rem;gap:2px;cursor:pointer;transition:color .15s;padding:4px;border:none;background:none;font-family:inherit}
   .bni .ico{display:flex;align-items:center;justify-content:center;height:26px}
   .bni .ico svg{width:25px;height:25px}
   .bni.active .ico{color:var(--blue)}
@@ -97,9 +99,9 @@ input[type=checkbox]{accent-color:var(--blue)}
 .mc.amber .mc-l::before{background:var(--amber)} .mc.amber .mc-v{color:#b45309}
 .mc.purple .mc-l::before{background:var(--purple)}.mc.purple .mc-v{color:#6d28d9}
 .mc.red .mc-l::before{background:var(--red)}     .mc.red .mc-v{color:#b91c1c}
-.mc-l{font-size:.68rem;color:var(--gray-5);margin-bottom:4px;font-weight:600}
+.mc-l{font-size:.75rem;color:var(--gray-5);margin-bottom:4px;font-weight:600}
 .mc-v{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.mc-s{font-size:.67rem;color:var(--gray-5);margin-top:3px}
+.mc-s{font-size:.75rem;color:var(--gray-5);margin-top:3px}
 
 /* ── Proposals ── */
 .proposal{display:flex;gap:12px;padding:13px 16px;border-radius:var(--radius-sm);margin-bottom:10px;align-items:flex-start;border:1px solid transparent}
@@ -107,9 +109,6 @@ input[type=checkbox]{accent-color:var(--blue)}
 .proposal.p2{background:#fffbeb;border-color:#fde68a}
 .proposal.p3{background:#f0fdf4;border-color:#bbf7d0}
 .prop-ico{flex-shrink:0;margin-top:2px;color:var(--gray-5)}
-.pdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);margin-top:3px}
-.pdot.red{background:var(--red)}
-.pdot.amber{background:var(--amber)}
 .prop-body{flex:1}
 .prop-title{font-weight:700;font-size:.88rem;color:var(--dark2);margin-bottom:3px}
 .prop-detail{font-size:.78rem;color:var(--gray-5);margin-bottom:6px}
@@ -122,7 +121,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 .goal-item:hover{box-shadow:var(--shadow-md)}
 .goal-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .goal-name{font-weight:700;font-size:.9rem;flex:1;min-width:100px}
-.goal-badge{font-size:.65rem;padding:3px 8px;border-radius:10px;font-weight:700}
+.goal-badge{font-size:.75rem;padding:3px 8px;border-radius:10px;font-weight:700}
 .goal-badge.asset{background:var(--blue-l);color:var(--blue-d)}
 .goal-badge.career{background:var(--purple-l);color:#5b21b6}
 .goal-badge.life{background:var(--green-l);color:var(--green-d)}
@@ -139,7 +138,7 @@ input[type=checkbox]{accent-color:var(--blue)}
 .msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.83rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .msg.user{align-self:flex-end;background:var(--blue);color:#fff;border-radius:12px 12px 2px 12px}
 .msg.ai{align-self:flex-start;background:var(--surf);color:var(--text);border:1px solid var(--gray-2);border-radius:12px 12px 12px 2px}
-.msg.ai .ai-name{font-size:.65rem;color:var(--blue);font-weight:700;margin-bottom:4px}
+.msg.ai .ai-name{font-size:.75rem;color:var(--blue);font-weight:700;margin-bottom:4px}
 .chat-input-row{display:flex;gap:8px}
 .chat-input{flex:1;padding:10px 14px;border:1.5px solid var(--gray-2);border-radius:var(--radius-sm);font-size:.85rem;font-family:inherit;outline:none;transition:border-color .2s}
 .chat-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
@@ -159,15 +158,16 @@ input[type=checkbox]{accent-color:var(--blue)}
 .fg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .fg3{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .field{display:flex;flex-direction:column;gap:3px}
-.field label{font-size:.71rem;color:var(--gray-5);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.field label{font-size:.75rem;color:var(--gray-5);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
 .field input,.field select{padding:7px 10px;border:1.5px solid var(--gray-2);border-radius:var(--radius-sm);font-size:.87rem;font-family:inherit;background:#fff;transition:border-color .2s;outline:none}
 .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(255,125,30,.1)}
-.field .hint{font-size:.66rem;color:var(--gray-3)}
-.sl{font-size:.72rem;font-weight:800;color:var(--dark2);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.5px;padding-bottom:4px;border-bottom:1.5px solid var(--blue-l)}
+/* ヒントは仕様説明（「0＝配偶者なし」等）が書かれる重要情報。薄いグレーで潰さない */
+.field .hint{font-size:.75rem;color:var(--gray-5);line-height:1.5}
+.sl{font-size:.75rem;font-weight:800;color:var(--dark2);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.5px;padding-bottom:4px;border-bottom:1.5px solid var(--blue-l)}
 
 /* ── Unit chips（円/万円の区別を明示） ── */
 /* 単位チップ: 円=青 / 万円=オレンジ の区別は固定色で維持（テーマ非依存） */
-.unit{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:8px;font-size:.62rem;font-weight:700;background:#dbeafe;color:#1e40af;text-transform:none;letter-spacing:0}
+.unit{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:8px;font-size:.75rem;font-weight:700;background:#dbeafe;color:#1e40af;text-transform:none;letter-spacing:0}
 .unit.man{background:var(--amber-l);color:#92400e}
 
 /* ── 使い方ガイド（アコーディオン） ── */
@@ -185,16 +185,17 @@ input[type=checkbox]{accent-color:var(--blue)}
 .guide .g-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
 
 /* ── 支出の目安ヒント ── */
-.refhint{font-size:.66rem;color:var(--green-d);background:var(--green-l);border-radius:6px;padding:2px 7px;margin-top:2px;display:inline-block}
+.refhint{font-size:.75rem;color:var(--green-d);background:var(--green-l);border-radius:6px;padding:2px 7px;margin-top:2px;display:inline-block}
 
 /* ── 重要項目（⭐） ── */
 .field.imp label::before{content:'● ';color:var(--amber)}
 .field.imp input{border-color:var(--amber);background:#fffdf5}
 
 /* ── 結果サマリーバー（スクロールしても固定） ── */
-.sim-sum{position:sticky;top:0;z-index:60;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:rgba(248,250,252,.96);backdrop-filter:blur(4px);padding:10px 16px;border-radius:var(--radius);border:1px solid var(--gray-2);box-shadow:var(--shadow);margin-bottom:12px}
+/* translateZ(0): iOSでbackdrop-filter付きの固定要素がスクロール中に剥がれるのを防ぐ */
+.sim-sum{position:sticky;top:0;z-index:60;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:rgba(248,250,252,.96);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transform:translateZ(0);padding:10px 16px;border-radius:var(--radius);border:1px solid var(--gray-2);box-shadow:var(--shadow);margin-bottom:12px}
 .ss-item{display:flex;flex-direction:column}
-.ss-l{font-size:.62rem;color:var(--gray-5);font-weight:700}
+.ss-l{font-size:.75rem;color:var(--gray-5);font-weight:700}
 .ss-v{font-size:1.05rem;font-weight:800;color:var(--dark2)}
 .ss-v.neg{color:var(--red)}
 .ss-chip{margin-left:auto;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:700}
@@ -231,16 +232,17 @@ tbody tr.ret td{background:#f0fdf4}
 .chart-wrap{position:relative;height:320px;max-width:100%;min-width:0}
 
 /* ── Risk banner ── */
-.risk{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:.82rem;font-weight:600}
+.risk{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--radius-sm);margin-bottom:16px;font-size:.85rem;font-weight:600}
 .risk.safe{background:var(--green-l);color:var(--green-d)}
 .risk.caution{background:var(--amber-l);color:#92400e}
 .risk.danger{background:var(--red-l);color:#991b1b}
-.risk .risk-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--green)}
-.risk.caution .risk-dot{background:var(--amber)}
-.risk.danger .risk-dot{background:var(--red)}
-.rdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);vertical-align:middle}
-.rdot.amber{background:var(--amber)}
-.rdot.red{background:var(--red)}
+.risk .rdot{background:#fff}
+/* 危険度バッジ: 色に加えて ○/△/× の記号でも判別できるようにする（色覚多様性・WCAG 1.4.1） */
+.rdot{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 3px;
+  border-radius:10px;background:var(--green-l);color:var(--green-d);border:1px solid var(--green);
+  font-size:.75rem;font-weight:800;line-height:1;vertical-align:middle;flex-shrink:0;font-family:inherit}
+.rdot.amber{background:var(--amber-l);color:#92400e;border-color:var(--amber)}
+.rdot.red{background:var(--red-l);color:#991b1b;border-color:var(--red)}
 
 /* ── Asset life ── */
 .al-bar{background:var(--blue-ll);border:1px solid var(--blue-l);border-radius:var(--radius-sm);padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -248,14 +250,14 @@ tbody tr.ret td{background:#f0fdf4}
 
 /* ── Gamification ── */
 .badge-grid{display:flex;gap:8px;flex-wrap:wrap}
-.badge{text-align:center;padding:10px 12px;border-radius:var(--radius-sm);font-size:.7rem;font-weight:700;min-width:70px}
+.badge{text-align:center;padding:10px 12px;border-radius:var(--radius-sm);font-size:.75rem;font-weight:700;min-width:70px}
 .badge.earned{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1px solid #fcd34d}
 .badge.locked{background:var(--gray-1);color:var(--gray-3);border:1px solid var(--gray-2);filter:grayscale(1)}
 .badge .b-ico{display:block;margin-bottom:4px}
 .badge .b-ico svg{display:block;margin:0 auto}
 
 /* ── Tag ── */
-.tag{display:inline-block;padding:2px 7px;border-radius:10px;font-size:.65rem;font-weight:700;margin:1px;white-space:nowrap}
+.tag{display:inline-block;padding:2px 7px;border-radius:10px;font-size:.75rem;font-weight:700;margin:1px;white-space:nowrap}
 .tag.b{background:var(--blue-l);color:var(--blue-d)}
 .tag.g{background:var(--green-l);color:var(--green-d)}
 .tag.r{background:var(--red-l);color:#991b1b}
@@ -269,7 +271,7 @@ tbody tr.ret td{background:#f0fdf4}
 .lv.pos{color:var(--green)}.lv.neg{color:var(--red)}
 
 /* ── Misc ── */
-.note{font-size:.73rem;color:var(--gray-5);background:var(--gray-1);border-left:3px solid var(--blue);padding:8px 12px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-top:10px;line-height:1.7}
+.note{font-size:.75rem;color:var(--gray-5);background:var(--gray-1);border-left:3px solid var(--blue);padding:8px 12px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-top:10px;line-height:1.7}
 .empty-state{text-align:center;color:var(--gray-5);padding:40px 20px;font-size:.88rem}
 .empty-state .e-ico{font-size:2.5rem;margin-bottom:10px}
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center}
@@ -285,8 +287,16 @@ tbody tr.ret td{background:#f0fdf4}
   .mc-grid{grid-template-columns:1fr}          /* 重要KPIは1列 */
   .fg,.fg2,.fg3{grid-template-columns:1fr}
   .card{padding:14px 12px}
-  /* タブは横スクロール可能に（見切れさせない） */
-  .tab-nav,.chart-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  /* タブは横スクロール可能に（見切れさせない）。
+     右端のフェード影＋余白で「まだ先にタブがある」ことを見せる（タブ7個は375pxに収まらない） */
+  .tab-nav,.chart-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;-webkit-overflow-scrolling:touch;
+    background:
+      linear-gradient(90deg,var(--surf) 30%,rgba(255,255,255,0)) left/20px 100% no-repeat,
+      linear-gradient(270deg,var(--surf) 30%,rgba(255,255,255,0)) right/20px 100% no-repeat,
+      radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.14),transparent) right/12px 100% no-repeat;
+    background-attachment:local,local,scroll}
+  .tab-nav::after{content:'';flex:0 0 14px}
+  .tab-hint{display:block}
   .tb,.ctb{white-space:nowrap;flex-shrink:0}
   .cq{white-space:nowrap}
   /* 出力ボタン群はスクロールでなく2列グリッドで縦に積む */
@@ -300,8 +310,29 @@ tbody tr.ret td{background:#f0fdf4}
     background-attachment:local,local,scroll}
   .tbl-hint{display:block}
 }
-.tbl-hint{display:none;font-size:.68rem;color:var(--gray-5);margin:2px 0 4px}
+.tbl-hint{display:none;font-size:.75rem;color:var(--gray-5);margin:2px 0 4px}
 .tbl-hint::before{content:'← 横にスクロールできます →'}
+.tab-hint{display:none;font-size:.75rem;color:var(--gray-5);margin:-8px 0 8px}
+
+/* 初期サンプル値である旨のバナー（自分の数字と取り違えないように） */
+.sample-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--blue-ll);
+  border:1px solid var(--blue-l);border-left:4px solid var(--blue);border-radius:var(--radius-sm);
+  padding:11px 14px;margin-bottom:14px;font-size:.85rem;color:var(--gray-7);line-height:1.6}
+.sample-banner svg{color:var(--blue-d);flex-shrink:0}
+.sample-banner div{flex:1;min-width:180px}
+.ex-chip{display:inline-block;background:var(--blue-l);color:var(--blue-d);border-radius:6px;
+  padding:0 6px;margin-right:5px;font-size:.75rem;font-weight:800}
+
+/* グラフが読み込めなかったときの代替表示（canvasは残す） */
+.chart-fb{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;min-height:120px;
+  padding:16px;color:var(--gray-7);background:var(--gray-1);border:1px dashed var(--gray-3);
+  border-radius:var(--radius-sm);font-size:.85rem;line-height:1.7}
+
+/* チップ内の削除ボタン: タップ領域を確保する（パディング0だと押しにくい） */
+.chip-x{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px -6px -4px 0;
+  padding:0;background:none;border:none;border-radius:50%;cursor:pointer;color:inherit;flex-shrink:0}
+.chip-x:hover{background:rgba(0,0,0,.08)}
+.chip-x svg{width:15px;height:15px}
 
 /* トースト（UIパターン辞典「Toast」・alert代替） */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:#2a2d35;color:#fff;font-weight:700;font-size:.8rem;padding:11px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(20,24,38,.35);z-index:500;pointer-events:none;max-width:88vw;text-align:center;animation:toastin .25s ease,toastout .4s ease 2.7s forwards}
@@ -598,6 +629,9 @@ tbody tr.ret td{background:#f0fdf4}
       <div class="note" style="margin-top:8px">入力した家計・資産・家族情報は、このブラウザ内にのみ保存されます。外部への送信は「生活改善アプリへ保存」を押した時だけ、あなた自身の生活改善アプリ（Firebase）に送られます。別端末への引き継ぎは「データ保存」でも可能です。</div>
     </div>
 
+    <!-- 必須項目の未入力案内（#sim-results とは別のdiv。結果側のDOMを絶対に壊さない） -->
+    <div id="sim-need-input" style="display:none"></div>
+
     <!-- 結果 -->
     <div id="sim-results" style="display:none">
       <div id="sim-summary"></div>
@@ -608,7 +642,7 @@ tbody tr.ret td{background:#f0fdf4}
       <!-- シナリオ比較 -->
       <div class="card collapsible closed" id="scenario-card">
         <div class="card-h" style="cursor:pointer" onclick="toggleC('scenario-card')">
-          <h2>シナリオ比較 <span style="font-size:.7rem;color:var(--gray-5);font-weight:400">▲クリックで開閉</span></h2>
+          <h2>シナリオ比較 <span style="font-size:.75rem;color:var(--gray-5);font-weight:400">▲クリックで開閉</span></h2>
         </div>
         <div class="c-body">
           <div id="scenario-list-area"><p style="color:var(--gray-5);font-size:.82rem">シナリオを保存すると比較表が表示されます。</p></div>
@@ -648,7 +682,7 @@ tbody tr.ret td{background:#f0fdf4}
 
       <!-- ライフイベント表 -->
       <div class="card collapsible closed" id="le-card">
-        <div class="card-h" style="cursor:pointer" onclick="toggleC('le-card')"><h2>ライフイベント表 <span style="font-size:.7rem;color:var(--gray-5);font-weight:400">▲クリックで開閉</span></h2></div>
+        <div class="card-h" style="cursor:pointer" onclick="toggleC('le-card')"><h2>ライフイベント表 <span style="font-size:.75rem;color:var(--gray-5);font-weight:400">▲クリックで開閉</span></h2></div>
         <div class="c-body">
         <div class="tbl-hint"></div>
         <div class="tbl-wrap">
@@ -662,7 +696,7 @@ tbody tr.ret td{background:#f0fdf4}
 
       <!-- CF表 -->
       <div class="card collapsible" id="cf-card">
-        <div class="card-h" style="cursor:pointer" onclick="toggleC('cf-card')"><h2>キャッシュフロー表（万円） <span style="font-size:.7rem;color:var(--gray-5);font-weight:400">▲クリックで開閉</span></h2></div>
+        <div class="card-h" style="cursor:pointer" onclick="toggleC('cf-card')"><h2>キャッシュフロー表（万円） <span style="font-size:.75rem;color:var(--gray-5);font-weight:400">▲クリックで開閉</span></h2></div>
         <div class="c-body">
         <div class="tbl-hint"></div>
         <div class="tbl-wrap">
@@ -677,7 +711,7 @@ tbody tr.ret td{background:#f0fdf4}
             <tbody id="cf-body"></tbody>
           </table>
         </div>
-        <div class="note">危険度：緑=安全 / 黄=注意 / 赤=要対策。収入欄にカーソルで内訳表示。スマホでは主要列のみ表示（全列はPC・CSVで）。</div>
+        <div class="note">危険度：○=安全（緑） / △=注意（黄） / ×=要対策（赤）。記号でも判別できます。収入欄にカーソルで内訳表示。スマホでは主要列のみ表示（全列はPC・CSVで）。</div>
         </div>
       </div>
     </div>
@@ -740,7 +774,7 @@ tbody tr.ret td{background:#f0fdf4}
             <li><strong>家族構成</strong>: 生年を <code>0</code>（または空欄）にすると「いない」扱いになり、収入・年金・教育費から自動で除外されます。</li>
             <li><strong>呼び方の変更</strong>: 家族タブで「妻→夫」「長女→長男」など自由に変更でき、表やグラフ全体に反映されます。</li>
             <li><strong>費用の目安</strong>: 各費用欄の下の緑バッジ「目安」は、あなたの家族構成での一般的な支出額です。迷ったらこの近辺から始めましょう。</li>
-            <li><strong>理想バランス</strong>: 生活費タブ上部の表で、理想の家計配分と現在の入力を比較できます（赤が出た項目は見直し候補）。</li>
+            <li><strong>理想バランス</strong>: 生活費タブ上部の表で、理想の家計配分と現在の入力を比較できます（判定が <strong>×</strong>（赤）の項目は見直し候補）。</li>
           </ul>
         </div>
       </details>
@@ -1030,6 +1064,24 @@ function nav(page){
 const w   = v => Number.isFinite(v) ? Math.round(v/10000) : 0;
 const mw  = v => Number.isFinite(v) ? Math.round(v/1000)/10 : 0;
 const fmt = v => { const n=Number(v); return Number.isFinite(n) ? n.toLocaleString() : '0'; };
+// 要素が欠けていても描画全体を巻き込まないinnerHTMLセッター（DOM破壊時の連鎖クラッシュ防止）
+function setHTML(id,html){const el=document.getElementById(id);if(el) el.innerHTML=html;return !!el;}
+// 保存済みの入力がまだ無い＝初期サンプル値のまま表示している状態
+let sampleMode=false;
+const sampleTag = () => sampleMode?'<span class="ex-chip">例</span>':'';
+// グラフ用canvasのid（CDN未達時のフォールバック表示に使う）
+const SIM_CHART_IDS=['ch-asset','ch-balance','ch-breakdown','ch-expense'];
+// グラフが描けないとき、canvasは残したまま代替メッセージを出す（DOMを壊さない）
+function chartFallback(canvasId){
+  const c=document.getElementById(canvasId);if(!c) return;
+  c.style.display='none';
+  let d=c.nextElementSibling;
+  if(!d||!d.classList||!d.classList.contains('chart-fb')){
+    d=document.createElement('div');d.className='chart-fb';
+    c.parentNode.insertBefore(d,c.nextSibling);
+  }
+  d.textContent='グラフを読み込めませんでした（通信環境をご確認ください）。数値は表とカードでご覧いただけます。';
+}
 // 必須項目（未入力=空文字なら計算結果を出さない。0を入力した場合は許容）
 // 本人生年は全計算の基準（空だとrows=[]で描画が壊れる）ため必須に含める
 const REQUIRED_FIELDS=[['f_uby','本人 生年'],['u_mon','月収・手取り'],['u_bon','ボーナス'],['h_rent','家賃'],['a_cash','現金・預金'],['a_invest','投資資産'],['a_investmon','毎月の積立投資']];
@@ -1120,6 +1172,32 @@ function riskLevel(r){
   if(r.totalAsset<0||(r.totalAsset<5000000&&r.ua>60)) return 'red';
   if(r.balance<0||r.totalAsset<10000000) return 'amber';
   return 'green';
+}
+// 危険度の記号（色だけで判別させない。色覚多様性対応 / WCAG 1.4.1）
+const RISK_MARK={green:'○',amber:'△',red:'×'};
+function riskMark(lv){const k=RISK_MARK[lv]?lv:'green';return `<span class="rdot ${k}" role="img" aria-label="${k==='red'?'要対策':k==='amber'?'注意':'安全'}">${RISK_MARK[k]}</span>`;}
+
+// 資産寿命の言い回しを1か所に統一（ダッシュボードとシミュレーターで逆の表現にしない）
+function assetLifeText(assetLife){
+  return typeof assetLife==='number'
+    ? `${assetLife}歳で枯渇（以降は資産マイナス）`
+    : `${LIFE_END_AGE}歳まで維持可能`;
+}
+// 計画全体の判定を1か所に集約（リスクバナー・サマリーチップ・アクション提案で同じ基準を使う）
+// 計画期間内に資産が枯渇する（assetLifeが数値）なら必ず「要対策」にし、
+// 「注意」と「概ね良好です」が同時に出る矛盾を防ぐ
+function planVerdict(rows,metrics){
+  const reds=rows.filter(r=>riskLevel(r)==='red').length;
+  const ambs=rows.filter(r=>riskLevel(r)==='amber').length;
+  const dep=typeof (metrics&&metrics.assetLife)==='number'?metrics.assetLife:null;
+  if(dep!==null) return{level:'danger',lv:'red',short:'要対策',reds,ambs,
+    text:`要対策：${dep}歳で資産が底をつく見込みです`};
+  if(reds>5) return{level:'danger',lv:'red',short:'要対策',reds,ambs,
+    text:`要対策：${reds}年間で資産500万円未満かつ赤字の時期があります`};
+  if(ambs>8) return{level:'caution',lv:'amber',short:'注意',reds,ambs,
+    text:`注意：${ambs}年間で収支マイナスまたは資産減少傾向があります`};
+  return{level:'safe',lv:'green',short:'安全',reds,ambs,
+    text:'安全：計画期間中の資産は概ね良好に推移しています'};
 }
 
 // ══════════════════════════════════════════════════════
@@ -1405,8 +1483,12 @@ function runAndRefresh(quiet){
 }
 
 // 必須項目が未入力のときの案内表示（シミュレーター）
+// 注意: 結果カード（#sim-results）のinnerHTMLは絶対に置換しない。
+//       置換すると子の#sim-summary等が消え、値を入れ直しても drawSimResults が
+//       nullへの代入で落ち、リロードするまで復旧できなくなる（2026-08 第3次修正）
 function showNeedInput(missing){
-  const box=document.getElementById('sim-results');if(!box) return;
+  const box=document.getElementById('sim-need-input');if(!box) return;
+  const res=document.getElementById('sim-results');if(res) res.style.display='none';
   box.style.display='block';
   const ids=REQUIRED_FIELDS.map(([id,l])=>`<li>${esc(l)}</li>`).join('');
   box.innerHTML=`<div class="card" style="text-align:center;padding:28px 18px">
@@ -1422,49 +1504,36 @@ function showNeedInput(missing){
 // DASHBOARD
 // ══════════════════════════════════════════════════════
 function refreshDashboard(){
+  renderSampleBanner();
   if(!state.sim){
-    document.getElementById('db-metrics').innerHTML=`<div style="grid-column:1/-1"><div class="empty-state"><div class="e-ico" style="color:var(--gray-3)">${lpIcon('trending',32)}</div>まずシミュレーターで計算を実行すると<br>ダッシュボードにデータが表示されます。<br><br><button class="btn" onclick="nav('sim')">シミュレーターへ →</button></div></div>`;
-    document.getElementById('db-albar').innerHTML='';document.getElementById('db-risk').innerHTML='';
-    document.getElementById('db-goals-card').innerHTML='';document.getElementById('db-action-card').innerHTML='';
+    setHTML('db-metrics',`<div style="grid-column:1/-1"><div class="empty-state"><div class="e-ico" style="color:var(--gray-3)">${lpIcon('trending',32)}</div>まずシミュレーターで計算を実行すると<br>ダッシュボードにデータが表示されます。<br><br><button class="btn" onclick="nav('sim')">シミュレーターへ →</button></div></div>`);
+    setHTML('db-albar','');setHTML('db-risk','');
+    setHTML('db-goals-card','');setHTML('db-action-card','');
     renderBadges('db-badges');return;
   }
   const {rows,p,metrics}=state.sim;
   const last=rows[rows.length-1];
-  const reds=rows.filter(r=>riskLevel(r)==='red').length;
-  const ambs=rows.filter(r=>riskLevel(r)==='amber').length;
+  const vd=planVerdict(rows,metrics);
   const fc=last.totalAsset>10000000?'green':last.totalAsset>0?'blue':'red';
-  const dc=reds>5?'red':ambs>8?'amber':'green';
-  document.getElementById('db-metrics').innerHTML=`
-    <div class="mc ${fc}"><div class="mc-l">90歳時点の総資産</div><div class="mc-v">${fmt(w(last.totalAsset))}万円</div><div class="mc-s">現金${fmt(w(last.cash))}万 ／ 投資${fmt(w(last.invest))}万</div></div>
-    <div class="mc blue"><div class="mc-l">ピーク総資産</div><div class="mc-v">${fmt(w(metrics.peakAsset))}万円</div><div class="mc-s">本人${metrics.peakAge}歳時点</div></div>
-    <div class="mc amber"><div class="mc-l">65歳時点の総資産</div><div class="mc-v">${metrics.asset65!==null?fmt(w(metrics.asset65))+'万円':'−'}</div><div class="mc-s">85歳：${metrics.asset85!==null?fmt(w(metrics.asset85))+'万円':'−'}</div></div>
-    <div class="mc ${dc}"><div class="mc-l">年間赤字の年数</div><div class="mc-v">${rows.filter(r=>r.balance<0).length}年</div><div class="mc-s">全${rows.length}年中</div></div>`;
+  const dc=vd.reds>5?'red':vd.ambs>8?'amber':'green';
+  const dep=typeof metrics.assetLife==='number';
+  setHTML('db-metrics',`
+    <div class="mc ${fc}"><div class="mc-l">${sampleTag()}90歳時点の総資産</div><div class="mc-v">${fmt(w(last.totalAsset))}万円</div><div class="mc-s">現金${fmt(w(last.cash))}万 ／ 投資${fmt(w(last.invest))}万</div></div>
+    <div class="mc blue"><div class="mc-l">${sampleTag()}ピーク総資産</div><div class="mc-v">${fmt(w(metrics.peakAsset))}万円</div><div class="mc-s">本人${metrics.peakAge}歳時点</div></div>
+    <div class="mc amber"><div class="mc-l">${sampleTag()}65歳時点の総資産</div><div class="mc-v">${metrics.asset65!==null?fmt(w(metrics.asset65))+'万円':'−'}</div><div class="mc-s">85歳：${metrics.asset85!==null?fmt(w(metrics.asset85))+'万円':'−'}</div></div>
+    <div class="mc ${dc}"><div class="mc-l">${sampleTag()}年間赤字の年数</div><div class="mc-v">${rows.filter(r=>r.balance<0).length}年</div><div class="mc-s">全${rows.length}年中</div></div>`);
 
-  document.getElementById('db-albar').innerHTML=`
+  setHTML('db-albar',`
     <div class="al-bar">
-      <div><div style="font-size:.7rem;font-weight:700;color:var(--blue-d)">資産寿命</div>
-      <div class="al-v">${typeof metrics.assetLife==='number'?metrics.assetLife+'歳まで維持可能':metrics.assetLife}</div></div>
-      <div style="font-size:.75rem;color:var(--blue-d);opacity:.8">${typeof metrics.assetLife==='number'?'計画期間中に資産が枯渇する見込みです':'計画期間（90歳）まで資産がプラスで推移します'}</div>
-    </div>`;
+      <div><div style="font-size:.75rem;font-weight:700;color:var(--blue-d)">資産寿命</div>
+      <div class="al-v ${dep?'neg':''}">${assetLifeText(metrics.assetLife)}</div></div>
+      <div style="font-size:.75rem;color:var(--blue-d)">${dep?'計画期間中に資産が枯渇する見込みです':'計画期間（90歳）まで資産がプラスで推移します'}</div>
+    </div>`);
 
-  const rl=reds>5?'danger':ambs>8?'caution':'safe';
-  const ri='<span class="risk-dot"></span>';
-  const rt=reds>5?`要対策：${reds}年間で資産500万円未満かつ赤字の時期があります`:ambs>8?`注意：${ambs}年間で収支マイナスまたは資産減少傾向があります`:'安全：計画期間中の資産は概ね良好に推移しています';
-  document.getElementById('db-risk').innerHTML=`<div class="risk ${rl}">${ri} <strong>${rt}</strong></div>`;
+  setHTML('db-risk',`<div class="risk ${vd.level}">${riskMark(vd.lv)} <strong>${vd.text}</strong></div>`);
 
   destroyChart('db');
-  const ctx=document.getElementById('db-chart').getContext('2d');
-  chartObjs.db=new Chart(ctx,{
-    data:{labels:rows.map(r=>r.yr),datasets:[
-      {type:'line',label:'総資産（万円）',data:rows.map(r=>w(r.totalAsset)),borderColor:'#ff7d1e',backgroundColor:'rgba(255,125,30,.08)',fill:true,tension:.35,pointRadius:0,yAxisID:'y'},
-      {type:'line',label:'投資（万円）',data:rows.map(r=>w(r.invest)),borderColor:'#8b5cf6',tension:.35,pointRadius:0,borderDash:[4,3],yAxisID:'y'},
-      {type:'bar',label:'年収支（万円）',data:rows.map(r=>w(r.balance)),backgroundColor:rows.map(r=>r.balance>=0?'rgba(16,185,129,.4)':'rgba(239,68,68,.4)'),yAxisID:'y2'},
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{position:'top',labels:{font:{size:10}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString()+'万円'}}},
-      scales:{x:{ticks:{maxTicksLimit:14,maxRotation:45,font:{size:9}}},
-        y:{position:'left',title:{display:true,text:'資産（万円）',font:{size:9}},grid:{color:'rgba(0,0,0,.04)'}},
-        y2:{position:'right',title:{display:true,text:'収支（万円）',font:{size:9}},grid:{drawOnChartArea:false}}}}});
+  try{ drawDashboardChart(rows); }catch(e){ console.error('db-chart失敗',e); chartFallback('db-chart'); }
 
   const proposals=actionEngine(rows,p,state.goals);
   const curAmt=w(p.cashAmt+p.investAmt);
@@ -1474,59 +1543,88 @@ function refreshDashboard(){
     return`<div style="margin-bottom:10px">
       <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px"><strong>${esc(gl.name)}</strong><span style="color:var(--gray-5)">${pct}%</span></div>
       <div class="goal-prog-bar"><div class="goal-prog-fill" style="width:${pct}%;background:${col}"></div></div>
-      <div style="font-size:.7rem;color:var(--gray-5);margin-top:2px">${gl.deadline}年目標 / ${gl.amount}万円</div>
+      <div style="font-size:.75rem;color:var(--gray-5);margin-top:2px">${gl.deadline}年目標 / ${gl.amount}万円</div>
     </div>`;
   }).join(''):`<div class="empty-state" style="padding:20px"><div class="e-ico" style="color:var(--gray-3)">${lpIcon('target',24)}</div>目標を設定してみましょう<br><button class="btn sm" style="margin-top:8px" onclick="nav('goals')">目標管理へ</button></div>`;
-  document.getElementById('db-goals-card').innerHTML=`<div class="card"><div class="card-h"><h2>目標進捗</h2><a onclick="nav('goals')" style="font-size:.75rem;color:var(--blue);cursor:pointer">すべて見る →</a></div>${goalsHtml}</div>`;
+  setHTML('db-goals-card',`<div class="card"><div class="card-h"><h2>目標進捗</h2><a onclick="nav('goals')" style="font-size:.75rem;color:var(--blue-d);cursor:pointer">すべて見る →</a></div>${goalsHtml}</div>`);
 
   const actHtml=proposals.slice(0,2).map(pr=>`
     <div class="proposal p${pr.priority}">
-      <div class="prop-ico">${pr.icon==='target'?lpIcon('target',20):'<span class="pdot '+pr.icon+'"></span>'}</div>
+      <div class="prop-ico">${pr.icon==='target'?lpIcon('target',20):riskMark(pr.icon==='red'?'red':pr.icon==='amber'?'amber':'green')}</div>
       <div class="prop-body"><div class="prop-title">${esc(pr.title)}</div><div class="prop-detail">${esc(pr.detail)}</div>
       <ul class="prop-actions">${pr.actions.slice(0,2).map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>
     </div>`).join('')||'<div style="color:var(--gray-5);font-size:.82rem;padding:10px">現在の計画は概ね良好です。</div>';
-  document.getElementById('db-action-card').innerHTML=`<div class="card"><div class="card-h"><h2>アクション提案</h2><a onclick="nav('coach')" style="font-size:.75rem;color:var(--blue);cursor:pointer">コーチに相談 →</a></div>${actHtml}</div>`;
+  setHTML('db-action-card',`<div class="card"><div class="card-h"><h2>アクション提案</h2><a onclick="nav('coach')" style="font-size:.75rem;color:var(--blue-d);cursor:pointer">コーチに相談 →</a></div>${actHtml}</div>`);
 
   renderBadges('db-badges');updateXPDisplay();
+}
+
+// 初期サンプル値のままである旨をダッシュボード先頭に常設表示する
+function renderSampleBanner(){
+  const el=document.getElementById('db-sample');if(!el) return;
+  if(!sampleMode){el.style.display='none';el.innerHTML='';return;}
+  el.style.display='block';
+  el.innerHTML=`<div class="sample-banner">${lpIcon('pencil',18)}
+    <div><strong>これはサンプル世帯の試算です。</strong>あなたの家族構成・収入はまだ入力されていません。
+    下の数値は初期値（33歳・会社員モデル）の例で、あなたの結果ではありません。</div>
+    <button class="btn sm" onclick="nav('sim')">自分の数字を入れる →</button></div>`;
+}
+
+function drawDashboardChart(rows){
+  const cv=document.getElementById('db-chart');if(!cv) return;
+  if(typeof Chart==='undefined'){chartFallback('db-chart');return;}
+  cv.style.display='';
+  const ctx=cv.getContext('2d');
+  chartObjs.db=new Chart(ctx,{
+    data:{labels:rows.map(r=>r.yr),datasets:[
+      {type:'line',label:'総資産（万円）',data:rows.map(r=>w(r.totalAsset)),borderColor:'#ff7d1e',backgroundColor:'rgba(255,125,30,.08)',fill:true,tension:.35,pointRadius:0,yAxisID:'y'},
+      {type:'line',label:'投資（万円）',data:rows.map(r=>w(r.invest)),borderColor:'#8b5cf6',tension:.35,pointRadius:0,borderDash:[4,3],yAxisID:'y'},
+      {type:'bar',label:'年収支（万円・赤字は斜線）',data:rows.map(r=>w(r.balance)),
+        backgroundColor:rows.map(r=>r.balance>=0?'rgba(16,185,129,.45)':hatch('#ef4444')),
+        borderColor:rows.map(r=>r.balance>=0?'rgba(5,150,95,.9)':'rgba(153,27,27,.95)'),borderWidth:1,yAxisID:'y2'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{font:{size:12}}},tooltip:{bodyFont:{size:13},callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString()+'万円'}}},
+      scales:{x:{ticks:{maxTicksLimit:14,maxRotation:45,font:{size:11}}},
+        y:{position:'left',title:{display:true,text:'資産（万円）',font:{size:11}},grid:{color:'rgba(0,0,0,.04)'}},
+        y2:{position:'right',title:{display:true,text:'収支（万円）',font:{size:11}},grid:{drawOnChartArea:false}}}}});
 }
 
 // ══════════════════════════════════════════════════════
 // SIMULATOR RENDER
 // ══════════════════════════════════════════════════════
 function drawSimResults(rows,p,metrics){
-  document.getElementById('sim-results').style.display='block';
+  // 未入力案内は専用divを閉じるだけ（結果側のDOMは壊さない）
+  const need=document.getElementById('sim-need-input');
+  if(need){need.style.display='none';need.innerHTML='';}
+  const box=document.getElementById('sim-results');if(!box) return;
+  box.style.display='block';
   applyLabels(p);
   const last=rows[rows.length-1];
   const fc=last.totalAsset>10000000?'green':last.totalAsset>0?'blue':'red';
+  const vd=planVerdict(rows,metrics);
+  const dep=typeof metrics.assetLife==='number';
   // 結論のサマリーバー（スクロールしても上部に固定）
-  {
-    const reds0=rows.filter(r=>riskLevel(r)==='red').length;
-    const ambs0=rows.filter(r=>riskLevel(r)==='amber').length;
-    const rl0=reds0>5?'danger':ambs0>8?'caution':'safe';
-    const rt0=reds0>5?'<span class="rdot red"></span> 要対策':ambs0>8?'<span class="rdot amber"></span> 注意':'<span class="rdot"></span> 安全';
-    const alTxt=typeof metrics.assetLife==='number'?metrics.assetLife+'歳で枯渇':'90歳まで維持';
-    document.getElementById('sim-summary').innerHTML=`<div class="sim-sum">
-      <div class="ss-item"><span class="ss-l">資産寿命</span><span class="ss-v ${typeof metrics.assetLife==='number'?'neg':''}">${alTxt}</span></div>
+  setHTML('sim-summary',`<div class="sim-sum">
+      <div class="ss-item"><span class="ss-l">資産寿命</span><span class="ss-v ${dep?'neg':''}">${dep?metrics.assetLife+'歳で枯渇':LIFE_END_AGE+'歳まで維持'}</span></div>
       <div class="ss-item"><span class="ss-l">90歳時点の総資産</span><span class="ss-v ${last.totalAsset<0?'neg':''}">${fmt(w(last.totalAsset))}万円</span></div>
       <div class="ss-item"><span class="ss-l">65歳時点</span><span class="ss-v">${metrics.asset65!==null?fmt(w(metrics.asset65))+'万円':'−'}</span></div>
-      <span class="ss-chip ${rl0}">${rt0}</span>
-    </div>`;
-  }
-  document.getElementById('sim-metrics').innerHTML=`
-    <div class="mc ${fc}"><div class="mc-l">90歳時点の総資産</div><div class="mc-v">${fmt(w(last.totalAsset))}万円</div><div class="mc-s">現金${fmt(w(last.cash))}万 ／ 投資${fmt(w(last.invest))}万</div></div>
-    <div class="mc blue"><div class="mc-l">ピーク総資産</div><div class="mc-v">${fmt(w(metrics.peakAsset))}万円</div><div class="mc-s">本人${metrics.peakAge}歳時点</div></div>
-    <div class="mc amber"><div class="mc-l">65歳時資産</div><div class="mc-v">${metrics.asset65!==null?fmt(w(metrics.asset65))+'万円':'−'}</div><div class="mc-s">85歳：${metrics.asset85!==null?fmt(w(metrics.asset85))+'万円':'−'}</div></div>`;
-  document.getElementById('sim-albar').innerHTML=`
+      <span class="ss-chip ${vd.level}">${riskMark(vd.lv)} ${vd.short}</span>
+    </div>`);
+  setHTML('sim-metrics',`
+    <div class="mc ${fc}"><div class="mc-l">${sampleTag()}90歳時点の総資産</div><div class="mc-v">${fmt(w(last.totalAsset))}万円</div><div class="mc-s">現金${fmt(w(last.cash))}万 ／ 投資${fmt(w(last.invest))}万</div></div>
+    <div class="mc blue"><div class="mc-l">${sampleTag()}ピーク総資産</div><div class="mc-v">${fmt(w(metrics.peakAsset))}万円</div><div class="mc-s">本人${metrics.peakAge}歳時点</div></div>
+    <div class="mc amber"><div class="mc-l">${sampleTag()}65歳時資産</div><div class="mc-v">${metrics.asset65!==null?fmt(w(metrics.asset65))+'万円':'−'}</div><div class="mc-s">85歳：${metrics.asset85!==null?fmt(w(metrics.asset85))+'万円':'−'}</div></div>`);
+  setHTML('sim-albar',`
     <div class="al-bar">
-      <span style="font-size:.7rem;font-weight:700;color:var(--blue-d)">資産寿命：</span>
-      <span class="al-v">${typeof metrics.assetLife==='number'?metrics.assetLife+'歳まで維持可能':metrics.assetLife}</span>
-    </div>`;
-  const reds=rows.filter(r=>riskLevel(r)==='red').length;
-  const ambs=rows.filter(r=>riskLevel(r)==='amber').length;
-  const rl=reds>5?'danger':ambs>8?'caution':'safe';
-  const ri='<span class="risk-dot"></span>';
-  document.getElementById('sim-risk').innerHTML=`<div class="risk ${rl}">${ri} <strong>${reds>5?`要対策：${reds}年間で要注意時期あり`:ambs>8?`注意：${ambs}年間で収支マイナスまたは資産減少傾向あり`:'安全：計画期間中の資産は概ね良好です'}</strong></div>`;
-  drawLifeTable(rows);drawCFTable(rows);drawCharts(rows,p);renderScenarioList();
+      <span style="font-size:.75rem;font-weight:700;color:var(--blue-d)">資産寿命：</span>
+      <span class="al-v ${dep?'neg':''}">${assetLifeText(metrics.assetLife)}</span>
+    </div>`);
+  setHTML('sim-risk',`<div class="risk ${vd.level}">${riskMark(vd.lv)} <strong>${vd.text}</strong></div>`);
+  drawLifeTable(rows);drawCFTable(rows);
+  // グラフ描画が失敗（CDN未達など）しても表・カードの描画は続行する
+  try{drawCharts(rows,p);}catch(e){console.error('drawCharts失敗',e);SIM_CHART_IDS.forEach(chartFallback);}
+  renderScenarioList();
 }
 
 function lifeEventsOf(yr,ua,wa,c1a,c2a,p){
@@ -1570,8 +1668,7 @@ function drawCFTable(rows){
   tbody.innerHTML='';
   rows.forEach(r=>{
     const tr=document.createElement('tr');if(r.ua>=65) tr.classList.add('ret');
-    const rl=riskLevel(r);
-    const ri='<span class="rdot '+rl+'"></span>';
+    const ri=riskMark(riskLevel(r));   // ○/△/× を併記（色だけで判別させない）
     const bc=r.balance>=0?'pos':'neg';
     const sc=r.totalAsset<0?'neg':r.totalAsset<5000000?'wrn':'pos';
     const tip=`本人:${fmt(w(r.uInc))}万${r.wInc?` ${esc(currentP?.spLabel||'配偶者')}:${fmt(w(r.wInc))}万`:''}${r.pen?` 年金:${fmt(w(r.pen))}万`:''}${r.sev?` 退職金:${fmt(w(r.sev))}万`:''}`;
@@ -1593,39 +1690,62 @@ function drawCFTable(rows){
 // ══════════════════════════════════════════════════════
 function destroyChart(key){if(chartObjs[key]){chartObjs[key].destroy();delete chartObjs[key];}}
 
+// 支出・赤字を「色相だけ」で区別させないための斜線パターン（P型色覚では緑と赤がほぼ同じ明るさに見える）
+const _hatchCache={};
+function hatch(color){
+  if(_hatchCache[color]) return _hatchCache[color];
+  try{
+    const c=document.createElement('canvas');c.width=c.height=8;
+    const x=c.getContext('2d');if(!x) return color;
+    x.globalAlpha=.28;x.fillStyle=color;x.fillRect(0,0,8,8);
+    x.globalAlpha=1;x.strokeStyle=color;x.lineWidth=2.2;
+    x.beginPath();x.moveTo(-2,10);x.lineTo(10,-2);x.moveTo(2,14);x.lineTo(14,2);x.stroke();
+    const p=c.getContext('2d').createPattern(c,'repeat');
+    _hatchCache[color]=p||color;
+    return _hatchCache[color];
+  }catch(e){return color;}
+}
+// グラフの共通フォント（軸・凡例が小さすぎると読めない）
+const CH_TICK={size:11},CH_TITLE={size:11},CH_LEGEND={size:12};
+
 function drawCharts(rows,p){
   ['asset','balance','breakdown','expense'].forEach(k=>destroyChart(k));
+  // Chart.js（CDN）が読めていないときは、グラフ枠に案内を出して残りの描画は続行する
+  if(typeof Chart==='undefined'){SIM_CHART_IDS.forEach(chartFallback);return;}
+  SIM_CHART_IDS.forEach(id=>{const c=document.getElementById(id);if(c) c.style.display='';});
   const labels=rows.map(r=>`${r.yr}(${r.ua}歳)`);
-  const xOpts={ticks:{maxTicksLimit:14,maxRotation:45,font:{size:9}}};
+  const xOpts={ticks:{maxTicksLimit:14,maxRotation:45,font:CH_TICK}};
 
   chartObjs.asset=new Chart(document.getElementById('ch-asset').getContext('2d'),{
     data:{labels,datasets:[
       {type:'line',label:'総資産（万円）',data:rows.map(r=>w(r.totalAsset)),borderColor:'#ff7d1e',backgroundColor:'rgba(255,125,30,.07)',fill:true,tension:.35,pointRadius:0,yAxisID:'yL'},
       {type:'line',label:'投資（万円）',data:rows.map(r=>w(r.invest)),borderColor:'#8b5cf6',tension:.35,pointRadius:0,borderDash:[4,3],yAxisID:'yL'},
-      {type:'bar',label:'年収入（万円）',data:rows.map(r=>w(r.totalInc)),backgroundColor:'rgba(16,185,129,.4)',yAxisID:'yR'},
-      {type:'bar',label:'年支出（万円）',data:rows.map(r=>w(r.totalExp)),backgroundColor:'rgba(239,68,68,.35)',yAxisID:'yR'}
+      {type:'bar',label:'年収入（万円・無地）',data:rows.map(r=>w(r.totalInc)),backgroundColor:'rgba(16,185,129,.45)',borderColor:'rgba(5,150,95,.9)',borderWidth:1,yAxisID:'yR'},
+      {type:'bar',label:'年支出（万円・斜線）',data:rows.map(r=>w(r.totalExp)),backgroundColor:hatch('#ef4444'),borderColor:'rgba(153,27,27,.95)',borderWidth:1,yAxisID:'yR'}
     ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:10}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y||0).toLocaleString()+'万円'}}},
-      scales:{x:xOpts,yL:{position:'left',title:{display:true,text:'資産（万円）',font:{size:9}},grid:{color:'rgba(0,0,0,.04)'}},yR:{position:'right',title:{display:true,text:'収支（万円）',font:{size:9}},grid:{drawOnChartArea:false}}}}});
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:CH_LEGEND}},tooltip:{bodyFont:{size:13},callbacks:{label:c=>c.dataset.label+': '+(c.parsed.y||0).toLocaleString()+'万円'}}},
+      scales:{x:xOpts,yL:{position:'left',title:{display:true,text:'資産（万円）',font:CH_TITLE},grid:{color:'rgba(0,0,0,.04)'}},yR:{position:'right',title:{display:true,text:'収支（万円）',font:CH_TITLE},grid:{drawOnChartArea:false}}}}});
 
   chartObjs.balance=new Chart(document.getElementById('ch-balance').getContext('2d'),{
-    data:{labels,datasets:[{type:'bar',label:'年間収支（万円）',data:rows.map(r=>w(r.balance)),backgroundColor:rows.map(r=>r.balance>=0?'rgba(16,185,129,.6)':'rgba(239,68,68,.6)')}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:10}}}},scales:{x:xOpts,y:{title:{display:true,text:'年間収支（万円）',font:{size:9}},grid:{color:'rgba(0,0,0,.04)'}}}}});
+    data:{labels,datasets:[{type:'bar',label:'年間収支（万円・赤字は斜線）',data:rows.map(r=>w(r.balance)),
+      backgroundColor:rows.map(r=>r.balance>=0?'rgba(16,185,129,.6)':hatch('#ef4444')),
+      borderColor:rows.map(r=>r.balance>=0?'rgba(5,150,95,.9)':'rgba(153,27,27,.95)'),borderWidth:1}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:CH_LEGEND}},tooltip:{bodyFont:{size:13}}},scales:{x:xOpts,y:{title:{display:true,text:'年間収支（万円）',font:CH_TITLE},ticks:{font:CH_TICK},grid:{color:'rgba(0,0,0,.04)'}}}}});
 
   chartObjs.breakdown=new Chart(document.getElementById('ch-breakdown').getContext('2d'),{
     data:{labels,datasets:[
       {type:'line',label:'現金（万円）',data:rows.map(r=>w(r.cash)),borderColor:'#ff7d1e',backgroundColor:'rgba(255,125,30,.12)',fill:true,tension:.35,pointRadius:0},
       {type:'line',label:'投資（万円）',data:rows.map(r=>w(r.invest)),borderColor:'#8b5cf6',backgroundColor:'rgba(139,92,246,.1)',fill:true,tension:.35,pointRadius:0},
       {type:'line',label:'住宅（取得額）',data:rows.map(r=>p.hyr>0&&r.yr>=p.hyr?w(p.hprc*10000):0),borderColor:'#f59e0b',tension:.35,pointRadius:0,borderDash:[5,4]},
-      {type:'bar',label:'投資取り崩し（万円）',data:rows.map(r=>w(r.withdrawal||0)),backgroundColor:'rgba(239,68,68,.55)'}
+      {type:'bar',label:'投資取り崩し（万円・斜線）',data:rows.map(r=>w(r.withdrawal||0)),backgroundColor:hatch('#ef4444'),borderColor:'rgba(153,27,27,.95)',borderWidth:1}
     ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:{size:10}}}},scales:{x:xOpts,y:{title:{display:true,text:'残高（万円）',font:{size:9}},grid:{color:'rgba(0,0,0,.04)'}}}}});
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{font:CH_LEGEND}},tooltip:{bodyFont:{size:13}}},scales:{x:xOpts,y:{title:{display:true,text:'残高（万円）',font:CH_TITLE},ticks:{font:CH_TICK},grid:{color:'rgba(0,0,0,.04)'}}}}});
 
   const mid=rows[Math.floor(rows.length/2)]||rows[0];
   if(mid) chartObjs.expense=new Chart(document.getElementById('ch-expense').getContext('2d'),{
     type:'doughnut',
-    data:{labels:['生活費(変動)','生活費(固定)','住居費','保育費','教育費','旅行・特別費'],datasets:[{data:[w(mid.varExp),w(mid.fixExp),w(mid.housing),w(mid.childcare),w(mid.edu),w(mid.otherExp)],backgroundColor:['#ff7d1e','#8b5cf6','#f59e0b','#10b981','#ef4444','#6b7280']}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:10}}},title:{display:true,text:`${mid.yr}年（本人${mid.ua}歳）の支出割合`}}}});
+    data:{labels:['生活費(変動)','生活費(固定)','住居費','保育費','教育費','旅行・特別費'],datasets:[{data:[w(mid.varExp),w(mid.fixExp),w(mid.housing),w(mid.childcare),w(mid.edu),w(mid.otherExp)],backgroundColor:['#ff7d1e','#8b5cf6','#f59e0b','#0891b2','#be123c','#6b7280']}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:CH_LEGEND}},tooltip:{bodyFont:{size:13}},title:{display:true,text:`${mid.yr}年（本人${mid.ua}歳）の支出割合`,font:{size:13}}}}});
 }
 
 // ══════════════════════════════════════════════════════
@@ -1704,7 +1824,7 @@ function renderGoals(){
         ${deadline?`<span>期限: <strong>${deadline}年</strong>${yLeft?` (残${yLeft}年)`:''}</span>`:''}
         ${needM?`<span style="color:var(--amber)">月<strong>${needM}万円</strong>の積立が必要</span>`:''}
       </div>
-      ${gl.note?`<div style="font-size:.72rem;color:var(--gray-5);margin-top:4px">${esc(gl.note)}</div>`:''}
+      ${gl.note?`<div style="font-size:.75rem;color:var(--gray-5);margin-top:4px">${esc(gl.note)}</div>`:''}
     </div>`;}).join('');
 }
 
@@ -2164,7 +2284,7 @@ function showMFPreview(){
       <td class="l">${MF_FIELD_LABEL[k]||k}</td>
       <td>${fmtNum(cur)}円</td>
       <td><strong>${fmtNum(v)}円</strong></td>
-      <td class="c" style="font-size:.72rem;color:var(--gray-5)">${diff===null?'−':(diff>0?'+':'')+diff+'%'}</td>
+      <td class="c" style="font-size:.75rem;color:var(--gray-5)">${diff===null?'−':(diff>0?'+':'')+diff+'%'}</td>
     </tr>`;
   }).join('');
   const skipped=p.skipped.length?`<div class="note" style="margin-top:8px">対象外: ${p.skipped.map(([c,v,r])=>`${esc(c)}（月${fmtNum(v)}円・${r}）`).join(' ／ ')}</div>`:'';
@@ -2306,7 +2426,7 @@ function renderIdealBalance(){
     const ideal=net*pct/100;
     const lv=ideal<=0?(cur>0?'red':'none')
       :cur>ideal*1.2?'red':cur>ideal*1.05?'amber':'green';
-    const mark=lv==='none'?'−':'<span class="rdot '+lv+'"></span>';
+    const mark=lv==='none'?'−':riskMark(lv);
     const cls=lv==='red'?'neg':lv==='amber'?'wrn':'pos';
     return `<tr><td class="l">${name}</td><td>${pct}%</td><td>${mw(ideal)}万円</td><td class="${cls}">${mw(cur)}万円</td><td class="c">${mark}</td></tr>`;
   }).join('');
@@ -2314,14 +2434,14 @@ function renderIdealBalance(){
   const saveIdeal=net*savePct/100;
   const saveCur=net-curTotal;
   const saveLv=saveCur<saveIdeal*0.8?'red':saveCur<saveIdeal?'amber':'green';
-  const saveMark='<span class="rdot '+saveLv+'"></span>';
+  const saveMark=riskMark(saveLv);
   const saveCls=saveLv==='red'?'neg':saveLv==='amber'?'wrn':'pos';
   box.innerHTML=`<div class="tbl-wrap"><table>
     <thead><tr><th style="text-align:left">項目</th><th>理想割合</th><th>理想額/月</th><th>現在の入力</th><th>判定</th></tr></thead>
     <tbody>${trs}
       <tr style="border-top:2px solid var(--gray-3)"><td class="l"><strong>貯蓄・投資余力</strong></td><td><strong>${savePct}%</strong></td><td><strong>${mw(saveIdeal)}万円</strong></td><td class="${saveCls}"><strong>${mw(saveCur)}万円</strong></td><td class="c">${saveMark}</td></tr>
     </tbody></table></div>
-    <div class="note">世帯手取り 月${mw(net)}万円 ／ 家族構成「${label}」として算出。緑=理想内 / 黄=やや高め / 赤=見直し推奨。割合はFPでよく使われる家計バランスの目安です。</div>`;
+    <div class="note">世帯手取り 月${mw(net)}万円（月収・ボーナス・手当を月割りした金額）／ 家族構成「${label}」として算出。判定は ○=理想内 / △=やや高め / ×=見直し推奨。割合はFPでよく使われる家計バランスの目安です。</div>`;
 }
 
 function live(){
